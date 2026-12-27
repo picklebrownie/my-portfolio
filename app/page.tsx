@@ -20,7 +20,7 @@ import Application from '../components/icons/Application'
 import QuoteIcon from '../components/icons/Quote'
 
 import React, { useEffect } from 'react'
-import { useAnimation, motion } from 'framer-motion'
+import { useAnimation, motion, type HTMLMotionProps } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
 import Footer from '../components/Footer'
@@ -30,7 +30,7 @@ const lightbulbAnimationVariants = {
   hidden: { opacity: 0, scale: 0 },
 }
 
-function LightbulbAnimation(props: any) {
+function LightbulbAnimation(props: HTMLMotionProps<'div'>) {
   const controls = useAnimation()
   const [ref, inView] = useInView()
 
@@ -62,9 +62,9 @@ export default function Home() {
     <>
       <div className="home-body">
         <div className="flex min-h-screen flex-col items-center justify-between text-center">
-          <div className="bg-top-right md:max-width-2xl flex w-full flex-col items-center justify-between bg-opacity-50 bg-hanging-plant-mobile bg-contain bg-center bg-no-repeat bg-origin-padding transition duration-300 ease-in-out md:bg-right lg:min-h-screen lg:bg-hanging-plant lg:px-12 xl:px-32">
-            <section className="flex w-full flex-col place-items-center items-center justify-between bg-opacity-90 bg-gradient-to-b from-slate-50 to-transparent px-12 pb-32 pt-20 md:min-w-full md:px-0 md:px-24 md:pt-48 lg:bg-transparent lg:from-transparent">
-              <h1 className="relative flex pb-24 font-caveat text-6xl md:w-full md:pb-44 md:pb-8 md:text-start lg:-ml-12 lg:pb-12 lg:pb-24 lg:pt-28 lg:text-7xl xl:text-8xl">
+          <div className="md:max-width-2xl flex w-full flex-col items-center justify-between bg-hanging-plant-mobile bg-contain bg-center bg-no-repeat bg-origin-padding transition duration-300 ease-in-out md:bg-right lg:min-h-screen lg:bg-hanging-plant lg:px-12 xl:px-32">
+            <section className="flex w-full flex-col place-items-center items-center justify-between bg-linear-to-b from-slate-50 to-transparent px-12 pb-32 pt-20 md:min-w-full md:px-24 md:pt-48 lg:bg-transparent lg:from-transparent">
+              <h1 className="relative flex pb-24 font-caveat text-6xl md:w-full md:pb-8 md:text-start lg:-ml-12 lg:pb-24 lg:pt-28 lg:text-7xl xl:text-8xl">
                 let&apos;s create something
               </h1>
 
@@ -81,8 +81,8 @@ export default function Home() {
             </section>
           </div>
 
-          <section className="relative h-fit w-full lg:absolute lg:bottom-2 lg:bottom-6 xl:bottom-8">
-            <div className="absolute inset-0 flex bg-opacity-70 bg-gradient-radial from-white via-transparent to-transparent">
+          <section className="relative h-fit w-full lg:absolute lg:bottom-6 xl:bottom-8">
+            <div className="absolute inset-0 flex bg-gradient-radial from-white via-transparent to-transparent">
               {/* background gradient */}
             </div>
             <div className="relative flex overflow-x-hidden">
@@ -168,7 +168,7 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col gap-12 md:max-w-3xl lg:max-w-4xl lg:flex-row">
-              <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 px-8 shadow-sm md:flex-row md:items-start md:pl-12 md:pr-16 lg:flex-col lg:items-center lg:px-8">
+              <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 px-8 shadow-xs md:flex-row md:items-start md:pl-12 md:pr-16 lg:flex-col lg:items-center lg:px-8">
                 <div className="">
                   <DottedFile width={72} height={72} />
                 </div>
@@ -191,7 +191,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 px-8 shadow-sm md:flex-row md:items-start md:pl-12 md:pr-16 lg:flex-col lg:items-center lg:px-8 ">
+              <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 px-8 shadow-xs md:flex-row md:items-start md:pl-12 md:pr-16 lg:flex-col lg:items-center lg:px-8 ">
                 <div className="">
                   <Application width={72} height={72} />
                 </div>
@@ -215,7 +215,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 px-8 shadow-sm md:flex-row md:items-start md:pl-12 md:pr-16 lg:flex-col lg:items-center lg:px-8">
+              <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 px-8 shadow-xs md:flex-row md:items-start md:pl-12 md:pr-16 lg:flex-col lg:items-center lg:px-8">
                 <div className="">
                   <Plug width={72} height={72} />
                 </div>
@@ -253,7 +253,7 @@ export default function Home() {
                 />
               </div>
               <div className="relative mb-12 flex flex-col md:mb-0 ">
-                <div className="flex flex-col gap-4 rounded-[60px] bg-slate-50 p-12 shadow-sm">
+                <div className="flex flex-col gap-4 rounded-[60px] bg-slate-50 p-12 shadow-xs">
                   <QuoteIcon
                     width={84}
                     height={84}
@@ -276,7 +276,7 @@ export default function Home() {
             </div>
 
             <div className="relative flex w-full flex-col">
-              <div className="flex flex-col gap-4 rounded-[60px] bg-slate-50 p-12 shadow-sm">
+              <div className="flex flex-col gap-4 rounded-[60px] bg-slate-50 p-12 shadow-xs">
                 <QuoteIcon
                   width={84}
                   height={84}

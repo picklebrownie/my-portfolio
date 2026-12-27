@@ -22,7 +22,7 @@ export default function MadeUpSalon() {
       <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
         <div className="lg:pr-8 lg:pt-4">
           <div className="lg:max-w-lg">
-            <h2 className="font-dancing text-base text-xl font-semibold leading-7 text-yellow-700">
+            <h2 className="font-dancing text-xl font-semibold leading-7 text-yellow-700">
               TypeScript
             </h2>
             <p className="font-arvo mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
@@ -49,7 +49,7 @@ export default function MadeUpSalon() {
               >
                 <button
                   type="button"
-                  className="font-cabin rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 transition  duration-300 ease-in-out hover:scale-110 hover:bg-gray-50 "
+                  className="font-cabin rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 transition  duration-300 ease-in-out hover:scale-110 hover:bg-gray-50 "
                 >
                   Repository
                 </button>
@@ -57,7 +57,7 @@ export default function MadeUpSalon() {
               <a href="https://made-up-salon.vercel.app/" target="_blank">
                 <button
                   type="button"
-                  className="font-dancing rounded-full bg-yellow-700 px-4 py-2.5 text-lg font-semibold text-white shadow-sm transition duration-300 ease-in-out hover:scale-110 hover:bg-yellow-600  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-700 "
+                    className="font-dancing rounded-full bg-yellow-700 px-4 py-2.5 text-lg font-semibold text-white shadow-xs transition duration-300 ease-in-out hover:scale-110 hover:bg-yellow-600  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-700 "
                 >
                   Live Demo
                 </button>
