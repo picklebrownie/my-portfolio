@@ -5,6 +5,7 @@ import Calculator from '@/components/icons/Calculator'
 import Footer from '@/components/Footer'
 import CtaLink from '@/components/CtaLink'
 import BookFade from './BookFade'
+import ScrollLock from './ScrollLock'
 
 export const metadata: Metadata = {
   title: 'Publications',
@@ -20,12 +21,13 @@ export const metadata: Metadata = {
 export default function Publications() {
   return (
     <>
-      <div className="z-10 min-h-screen w-screen bg-linear-to-b from-teal-600/50 to-teal-600">
-        <div className="hidden h-[70vh] lg:flex" />
-        <div className="flex h-screen w-screen items-center">
-          <div className="relative w-screen self-end">
+      <ScrollLock />
+      <div className="fixed top-0 left-0 z-0 h-svh w-full overflow-hidden bg-linear-to-b from-teal-600/50 to-teal-600">
+        <div className="hidden h-[70svh] lg:flex" />
+        <div className="flex h-svh w-full items-center">
+          <div className="relative w-full self-end">
             <BookFade>
-              <div className="relative h-[50vh] lg:h-screen">
+              <div className="relative h-[50svh] lg:h-svh">
                 <Image
                   src="/book.webp"
                   alt=""
@@ -35,17 +37,19 @@ export default function Publications() {
                 />
               </div>
             </BookFade>
-            <Footer tone="publications" />
+            <div className="hidden md:block">
+              <Footer tone="publications" />
+            </div>
           </div>
         </div>
       </div>
       <BookFade>
-        <div className="fixed top-0 flex h-screen w-screen overflow-y-scroll p-12 md:justify-center lg:items-center">
+        <div className="relative z-10 flex h-svh w-full overflow-y-auto overscroll-y-contain p-12 md:justify-center lg:items-center">
           <div>
             <h1 className="relative pb-16 text-center font-caveat text-6xl text-neutral-100 lg:-mt-16 lg:-ml-8 lg:pb-0 lg:text-start lg:text-8xl">
               Publications
             </h1>
-            <div className="flex flex-col gap-12 pb-96 md:max-w-3xl lg:max-w-5xl lg:flex-row lg:pb-0">
+            <div className="flex flex-col gap-12 pb-12 md:max-w-3xl md:pb-96 lg:max-w-5xl lg:flex-row lg:pb-0">
               <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 shadow-lg md:mt-16 md:pr-16 md:pl-12 lg:px-8">
                 <Infinity width={72} height={72} aria-hidden="true" />
                 <div className="flex flex-col items-center justify-between gap-8">
@@ -90,6 +94,9 @@ export default function Publications() {
                   </CtaLink>
                 </div>
               </article>
+            </div>
+            <div className="md:hidden">
+              <Footer tone="publications" />
             </div>
           </div>
         </div>

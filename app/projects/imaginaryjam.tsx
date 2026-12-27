@@ -41,12 +41,12 @@ export default function ImaginaryJam() {
                 </div>
               ))}
             </dl>
-            <div className="mt-12 flex w-full max-w-xl flex-row justify-start space-x-4">
+            <div className="mt-12 flex w-full max-w-xl flex-row items-center justify-start space-x-4">
               <a
                 href="https://github.com/picklebrownie/vite-imaginary-jam"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-white px-4 py-2.5 font-cabin text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-gray-300 transition duration-300 ease-in-out ring-inset hover:scale-105 hover:bg-gray-50"
+                className="inline-flex items-center justify-center rounded-full bg-white px-4 py-2.5 font-cabin text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-gray-300 transition duration-300 ease-in-out ring-inset hover:scale-105 hover:bg-gray-50"
               >
                 Repository
               </a>

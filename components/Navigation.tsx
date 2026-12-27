@@ -67,7 +67,9 @@ export default function Navigation() {
       const items = Array.from(
         drawer?.querySelectorAll<HTMLElement>(focusableSelector) ?? []
       )
-      if (buttonRef.current) items.unshift(buttonRef.current)
+      if (buttonRef.current && !items.includes(buttonRef.current)) {
+        items.unshift(buttonRef.current)
+      }
       return items
     }
 
@@ -115,45 +117,37 @@ export default function Navigation() {
           onClick={() => setOpen(false)}
         />
       ) : null}
-      <div
-        className={classNames(
-          open
-            ? 'top-4 left-48'
-            : scrollDir === 'up'
-              ? 'top-4 left-4'
-              : '-top-16 left-4',
-          'fixed z-30 transition-all duration-700 ease-in-out motion-reduce:transition-none'
-        )}
-      >
-        <button
-          ref={buttonRef}
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="relative inline-flex items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900"
-          aria-expanded={open}
-          aria-controls={menuId}
-        >
-          <span className="sr-only">
-            {open ? 'Close main menu' : 'Open main menu'}
-          </span>
-          {open ? (
-            <XMarkIcon className="block size-7" aria-hidden="true" />
-          ) : (
-            <Bars3Icon className="block size-7" aria-hidden="true" />
+      {open ? null : (
+        <div
+          className={classNames(
+            scrollDir === 'up' ? 'top-4 left-4' : '-top-16 left-4',
+            'fixed z-30 transition-all duration-700 ease-in-out motion-reduce:transition-none'
           )}
-        </button>
-      </div>
+        >
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={() => setOpen(true)}
+            className="relative inline-flex items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900"
+            aria-expanded={false}
+            aria-controls={menuId}
+          >
+            <span className="sr-only">Open main menu</span>
+            <Bars3Icon className="block size-7" aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <div
         ref={drawerRef}
         id={menuId}
-        hidden={!open}
         inert={!open}
+        aria-hidden={!open}
         className={classNames(
-          open ? 'left-0' : '-left-48',
-          'fixed top-0 z-20 h-full bg-linear-to-t from-purple-300 to-purple-50 shadow-xl transition-all duration-700 ease-in-out motion-reduce:transition-none'
+          open ? 'translate-x-0' : '-translate-x-full',
+          'fixed top-0 left-0 z-20 flex h-svh transition-transform duration-700 ease-in-out motion-reduce:transition-none'
         )}
       >
-        <div className="flex h-full flex-col justify-between space-y-1 overflow-y-auto pt-4 pr-6 pb-3 pl-4">
+        <div className="flex h-full w-44 flex-col justify-between space-y-1 overflow-y-auto bg-linear-to-t from-purple-300 to-purple-50 pt-4 pr-6 pb-3 pl-4 shadow-xl">
           <div>
             <div className="pb-2 font-caveat text-4xl text-purple-950">
               <Link href="/" onClick={() => setOpen(false)}>
@@ -204,6 +198,18 @@ export default function Navigation() {
             </div>
           </div>
         </div>
+        <button
+          ref={open ? buttonRef : undefined}
+          type="button"
+          onClick={() => setOpen(false)}
+          className="mt-4 ml-2 inline-flex h-fit items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900"
+          aria-expanded={open}
+          aria-controls={menuId}
+          tabIndex={open ? 0 : -1}
+        >
+          <span className="sr-only">Close main menu</span>
+          <XMarkIcon className="block size-7" aria-hidden="true" />
+        </button>
       </div>
     </nav>
   )

@@ -19,7 +19,7 @@ const CardFlip = ({
   return (
     <button
       type="button"
-      className="flip-card relative h-[210px] w-[195px] max-w-full rounded-md [&_svg]:size-full"
+      className="flip-card relative h-[210px] w-[195px] max-w-full shrink-0 rounded-md sm:h-[210px] sm:w-[min(195px,calc((100vw-8rem)/9))] [&_svg]:size-full"
       aria-pressed={isFlipped}
       aria-controls={detailsId}
       onClick={() => setIsFlipped((value) => !value)}
