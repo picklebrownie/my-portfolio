@@ -120,7 +120,7 @@ export default function Navigation() {
         <button
           type="button"
           tabIndex={-1}
-          className="fixed inset-0 z-10 bg-purple-950/30"
+          className="fixed inset-0 z-15 bg-transparent"
           aria-label="Close menu"
           onClick={() => {
             setOpen(false)
