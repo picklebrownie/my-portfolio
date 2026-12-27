@@ -9,7 +9,7 @@ import Footer from '@/components/Footer'
 export default function Publications() {
   return (
     <>
-      <div className="z-10 min-h-screen w-screen bg-gradient-to-b from-teal-600/50 to-teal-600">
+      <div className="z-10 min-h-screen w-screen bg-linear-to-b from-teal-600/50 to-teal-600">
         <div className="hidden h-[70vh] lg:flex" />
         <div className="flex h-screen w-screen items-center">
           <div className="relative w-screen self-end">
@@ -42,7 +42,7 @@ export default function Publications() {
       >
         <div className="fixed top-0 flex h-screen w-screen overflow-y-scroll p-12 md:justify-center lg:items-center">
           <div>
-            <div className="text-shadow-lg relative pb-16 text-center font-caveat text-6xl text-neutral-100 lg:-ml-8 lg:-mt-16 lg:pb-0 lg:text-start lg:text-8xl">
+            <div className="relative pb-16 text-center font-caveat text-6xl text-neutral-100 lg:-ml-8 lg:-mt-16 lg:pb-0 lg:text-start lg:text-8xl">
               Publications
             </div>
             <div className="flex flex-col gap-12 pb-96 md:max-w-3xl lg:max-w-5xl lg:flex-row lg:pb-0">

@@ -7,13 +7,11 @@ import Y from './icons/Y'
 import V from './icons/V'
 import I from './icons/I'
 import L from './icons/L'
-import L2 from './icons/L2'
 import E from './icons/E'
 import C from './icons/C'
 import O from './icons/O'
 import G from './icons/G'
 import CardFlip from './components/CardFlip'
-import Image from 'next/image'
 import Footer from '@/components/Footer'
 
 export default function Education() {
