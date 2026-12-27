@@ -22,7 +22,7 @@ export default function CtaLink({
   external?: boolean
 }) {
   const classes = cn(
-    'cta-button font-caveat text-2xl transition duration-300 ease-in-out hover:scale-105',
+    'cta-button font-caveat text-2xl text-white transition duration-300 ease-in-out hover:scale-110',
     variants[variant],
     className
   )

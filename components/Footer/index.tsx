@@ -15,8 +15,8 @@ const tones = {
     icon: 'text-neutral-800 hover:text-neutral-950',
   },
   publications: {
-    text: 'text-teal-50',
-    icon: 'text-teal-50 hover:text-white',
+    text: 'text-neutral-300',
+    icon: 'text-neutral-300 hover:text-neutral-50',
   },
   contact: {
     text: 'text-purple-950',

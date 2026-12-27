@@ -28,10 +28,10 @@ export default function Education() {
   return (
     <>
       <div className="fixed inset-0 z-0 bg-anderson-tower-mobile bg-cover bg-center bg-no-repeat md:bg-anderson-tower" />
-      <div className="fixed inset-0 z-0 bg-white/80" />
-      <div className="relative z-10 flex min-h-screen w-full flex-col justify-center px-4 pt-20 pb-8">
+      <div className="fixed inset-0 z-0 bg-white/75" />
+      <div className="relative z-10 flex size-full flex-col justify-center pt-16 lg:mt-0 lg:h-screen">
         <h1 className="sr-only">Maryville College education</h1>
-        <div className="flex flex-wrap items-center justify-center gap-2 px-2 md:flex-nowrap md:gap-1 lg:gap-2">
+        <div className="flex flex-col items-center justify-center px-16 sm:flex-row sm:flex-nowrap">
           <CardFlip
             label="M"
             CardFront={<M />}
@@ -141,7 +141,7 @@ export default function Education() {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 px-2 md:flex-nowrap md:gap-1 lg:gap-2">
+        <div className="flex flex-col items-center justify-center px-16 pb-8 sm:flex-row sm:flex-nowrap md:pb-48">
           <CardFlip
             label="C"
             CardFront={<C />}
@@ -233,7 +233,7 @@ export default function Education() {
           />
         </div>
       </div>
-      <div className="relative z-10">
+      <div className="absolute z-10 w-full md:fixed md:bottom-0">
         <Footer tone="education" />
       </div>
     </>

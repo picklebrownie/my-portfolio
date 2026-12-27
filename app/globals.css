@@ -152,35 +152,35 @@
     box-sizing: border-box;
     display: inline-flex;
     width: fit-content;
-    min-height: 44px;
+    height: 40px;
     align-items: center;
     justify-content: center;
-    padding: 0.6rem 1.15rem;
+    padding: 15px;
     box-shadow: -1px 2px 2px -2px rgba(0, 0, 0, 0.75);
     white-space: nowrap;
     border-radius: 40px;
-    font-weight: 600;
+    color: #fff;
     text-decoration: none;
   }
 
   .button-pink {
-    background: #9d174d;
-    color: #fff7fb;
+    background: linear-gradient(180deg, #ffe5f0 0%, #fabdd5 100%);
+    color: #fff;
   }
 
   .button-purple {
-    background: #6b21a8;
-    color: #faf5ff;
+    background: linear-gradient(180deg, #eee5ff 0%, hsl(260, 86%, 79%) 100%);
+    color: #fff;
   }
 
   .button-blue {
-    background: #1e40af;
-    color: #eff6ff;
+    background: linear-gradient(180deg, #e5f3ff 0%, hsl(209, 100%, 79%) 100%);
+    color: #fff;
   }
 
   .button-teal {
-    background: #115e59;
-    color: #f0fdfa;
+    background: linear-gradient(180deg, #e5f3ff 0%, hsl(175, 84%, 32%) 100%);
+    color: #fff;
   }
 
   .flip-card {

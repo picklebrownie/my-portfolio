@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useAnimation, motion, useReducedMotion } from 'framer-motion'
+import { useAnimation, motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import Lightbulb from '@/components/icons/Lightbulb'
 
@@ -17,29 +17,23 @@ export default function LightbulbAnimation({
 }) {
   const controls = useAnimation()
   const [ref, inView] = useInView()
-  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    if (reduceMotion) {
-      controls.set('visible')
-      return
-    }
     if (inView) {
       controls.start('visible')
     }
-  }, [controls, inView, reduceMotion])
+  }, [controls, inView])
 
   return (
-    <motion.div
-      ref={ref}
-      animate={controls}
-      initial={reduceMotion ? 'visible' : 'hidden'}
-      variants={variants}
-      className={className}
-      whileHover={reduceMotion ? undefined : { scale: 1.1 }}
-      aria-hidden="true"
-    >
-      <Lightbulb className="size-20 md:size-[150px]" width={150} height={150} />
-    </motion.div>
+    <div ref={ref} className={className} aria-hidden="true">
+      <motion.div
+        animate={controls}
+        initial="hidden"
+        variants={variants}
+        whileHover={{ scale: 1.1 }}
+      >
+        <Lightbulb width={150} height={150} />
+      </motion.div>
+    </div>
   )
 }

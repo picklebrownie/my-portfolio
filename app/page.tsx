@@ -25,13 +25,13 @@ export default function Home() {
     <div className="home-body">
       <div className="flex min-h-screen flex-col items-center justify-between text-center">
         <div className="flex w-full flex-col items-center justify-between bg-hanging-plant-mobile bg-contain bg-center bg-no-repeat bg-origin-padding md:bg-right lg:min-h-screen lg:bg-hanging-plant lg:px-12 xl:px-32">
-          <section className="flex w-full flex-col items-center justify-between bg-linear-to-b from-slate-50 to-transparent px-8 pt-20 pb-32 md:min-w-full md:px-24 md:pt-48 lg:bg-transparent lg:from-transparent">
-            <h1 className="relative flex pb-16 font-caveat text-5xl text-purple-950 md:w-full md:pb-8 md:text-start md:text-6xl lg:-ml-12 lg:pt-28 lg:pb-24 lg:text-7xl xl:text-8xl">
+          <section className="flex w-full flex-col items-center justify-between bg-linear-to-b from-slate-50 to-transparent px-12 pt-20 pb-32 md:min-w-full md:px-24 md:pt-48 lg:bg-transparent lg:from-transparent">
+            <h1 className="relative flex pb-24 font-caveat text-6xl text-purple-950 md:w-full md:pb-8 md:text-start lg:-ml-12 lg:pt-28 lg:pb-24 lg:text-7xl xl:text-8xl">
               let&apos;s create something
             </h1>
 
-            <div className="flex w-full flex-col items-center justify-between gap-10 md:flex-row md:gap-24 md:pr-44 lg:items-end lg:justify-start lg:pr-0 xl:gap-40">
-              <h2 className="relative font-antic text-xl leading-relaxed text-slate-800 md:text-start md:leading-loose">
+            <div className="flex w-full flex-col items-center justify-between md:flex-row md:gap-24 md:pr-44 lg:items-end lg:justify-start lg:pr-0 xl:gap-40">
+              <h2 className="relative mb-44 flex bg-gradient-radial from-slate-50 via-transparent to-transparent pt-8 text-center font-antic text-xl whitespace-nowrap text-slate-800 drop-shadow-lg md:mb-0 md:bg-transparent md:from-transparent md:pt-0 md:text-start md:leading-loose">
                 Software development is my career. <br />
                 People are my passion.
               </h2>
@@ -45,8 +45,8 @@ export default function Home() {
 
         <section className="relative flex flex-col items-center justify-between px-8 pt-20 pb-24 lg:gap-6">
           <div className="relative w-fit">
-            <LightbulbAnimation className="absolute -top-2 right-0 md:top-0 md:right-36" />
-            <h2 className="relative px-10 py-12 font-caveat text-5xl text-purple-950 md:px-0 md:text-6xl md:leading-10">
+            <LightbulbAnimation className="absolute -right-6 md:top-0 md:right-36" />
+            <h2 className="relative py-12 font-caveat text-6xl text-purple-950 md:leading-10">
               <span className="md:pr-44">
                 Evolve <strong>with</strong> <br />
               </span>

@@ -188,7 +188,7 @@ export default function ContactForm({ topic }: { topic?: string }) {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="cta-button button-purple font-caveat text-2xl disabled:opacity-70"
+        className="cta-button button-purple font-caveat text-2xl text-white disabled:opacity-70"
       >
         {status === 'loading' ? 'sending…' : 'send message'}
       </button>

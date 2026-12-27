@@ -26,13 +26,13 @@ export default function NotFound() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="cta-button button-purple font-caveat text-2xl"
+            className="cta-button button-purple font-caveat text-2xl text-white"
           >
             back home
           </Link>
           <Link
             href="/contact"
-            className="cta-button button-pink font-caveat text-2xl"
+            className="cta-button button-pink font-caveat text-2xl text-white"
           >
             contact me
           </Link>

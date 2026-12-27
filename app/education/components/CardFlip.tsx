@@ -19,7 +19,7 @@ const CardFlip = ({
   return (
     <button
       type="button"
-      className="flip-card relative h-[150px] w-28 rounded-md sm:h-45 sm:w-32 lg:h-[210px] lg:w-40 [&_svg]:size-full"
+      className="flip-card relative h-[210px] w-[195px] max-w-full rounded-md [&_svg]:size-full"
       aria-pressed={isFlipped}
       aria-controls={detailsId}
       onClick={() => setIsFlipped((value) => !value)}
@@ -45,7 +45,7 @@ const CardFlip = ({
           aria-hidden={!isFlipped}
         >
           <div className="size-full rounded-xl bg-linear-to-tr from-red-950 to-orange-600 p-1">
-            <div className="flex size-full flex-col items-center justify-center overflow-hidden rounded-md bg-white p-2 text-center text-xs text-slate-900 sm:text-sm lg:text-base">
+            <div className="flex size-full flex-col items-center justify-center overflow-hidden rounded-md bg-white p-2 text-center text-lg text-slate-900">
               {CardBack}
             </div>
           </div>

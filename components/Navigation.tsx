@@ -118,7 +118,7 @@ export default function Navigation() {
       <div
         className={classNames(
           open
-            ? 'top-4 left-44'
+            ? 'top-4 left-48'
             : scrollDir === 'up'
               ? 'top-4 left-4'
               : '-top-16 left-4',
@@ -129,7 +129,7 @@ export default function Navigation() {
           ref={buttonRef}
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="relative inline-flex size-11 items-center justify-center rounded-md bg-white/80 p-2 text-purple-950 shadow-sm ring-1 ring-purple-200 transition duration-300 ease-in-out hover:bg-white"
+          className="relative inline-flex items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900"
           aria-expanded={open}
           aria-controls={menuId}
         >
@@ -150,7 +150,7 @@ export default function Navigation() {
         inert={!open}
         className={classNames(
           open ? 'left-0' : '-left-48',
-          'fixed top-0 z-20 h-full w-48 bg-linear-to-t from-purple-200 to-purple-50 shadow-xl transition-all duration-700 ease-in-out motion-reduce:transition-none'
+          'fixed top-0 z-20 h-full bg-linear-to-t from-purple-300 to-purple-50 shadow-xl transition-all duration-700 ease-in-out motion-reduce:transition-none'
         )}
       >
         <div className="flex h-full flex-col justify-between space-y-1 overflow-y-auto pt-4 pr-6 pb-3 pl-4">
