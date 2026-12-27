@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function Projects() {
   return (
-    <>
+    <div className="overflow-x-clip">
       <div className="relative isolate overflow-y-hidden pt-14">
         <div
           className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
@@ -66,8 +66,8 @@ export default function Projects() {
           </div>
         </div>
       </div>
-      <div className="relative isolate overflow-hidden lg:overflow-visible">
-        <div className="overflow-hidden py-24 sm:py-32">
+      <div className="relative isolate overflow-x-visible overflow-y-hidden">
+        <div className="overflow-x-visible overflow-y-hidden py-24 sm:py-32">
           <MadeUpSalon />
         </div>
       </div>
@@ -75,6 +75,6 @@ export default function Projects() {
         <ImaginaryJam />
       </div>
       <Footer tone="projects" />
-    </>
+    </div>
   )
 }

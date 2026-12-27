@@ -70,10 +70,10 @@ export default function MadeUpSalon() {
           <Image
             src="/made-up-salon.webp"
             alt="Screenshot of the Made-Up Salon homepage"
-            className="w-full max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 lg:transition lg:duration-300 lg:ease-in-out lg:hover:scale-105"
+            className="w-full max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 md:-ml-4 md:w-3xl lg:ml-0 lg:w-228 lg:transition lg:duration-300 lg:ease-in-out lg:hover:scale-110"
             width={1600}
             height={831}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 57rem, (min-width: 768px) 48rem, 100vw"
           />
         </a>
       </div>

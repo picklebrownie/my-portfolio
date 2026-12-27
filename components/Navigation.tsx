@@ -25,6 +25,7 @@ enum ScrollDirection {
 export default function Navigation() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const [closing, setClosing] = useState(false)
   const [scrollDir, setScrollDir] = useState(ScrollDirection.up)
   const menuId = useId()
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -79,6 +80,7 @@ export default function Navigation() {
       if (event.key === 'Escape') {
         event.preventDefault()
         setOpen(false)
+        setClosing(true)
         return
       }
       if (event.key !== 'Tab') return
@@ -106,6 +108,12 @@ export default function Navigation() {
     }
   }, [open])
 
+  useEffect(() => {
+    if (!closing) return
+    const timeout = window.setTimeout(() => setClosing(false), 750)
+    return () => window.clearTimeout(timeout)
+  }, [closing])
+
   return (
     <nav aria-label="Primary">
       {open ? (
@@ -114,10 +122,13 @@ export default function Navigation() {
           tabIndex={-1}
           className="fixed inset-0 z-10 bg-purple-950/30"
           aria-label="Close menu"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setOpen(false)
+            setClosing(true)
+          }}
         />
       ) : null}
-      {open ? null : (
+      {open || closing ? null : (
         <div
           className={classNames(
             scrollDir === 'up' ? 'top-4 left-4' : '-top-16 left-4',
@@ -127,7 +138,10 @@ export default function Navigation() {
           <button
             ref={buttonRef}
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setClosing(false)
+              setOpen(true)
+            }}
             className="relative inline-flex items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900"
             aria-expanded={false}
             aria-controls={menuId}
@@ -142,6 +156,10 @@ export default function Navigation() {
         id={menuId}
         inert={!open}
         aria-hidden={!open}
+        onTransitionEnd={(event) => {
+          if (event.target !== event.currentTarget) return
+          if (!open) setClosing(false)
+        }}
         className={classNames(
           open ? 'translate-x-0' : '-translate-x-full',
           'fixed top-0 left-0 z-20 flex h-svh transition-transform duration-700 ease-in-out motion-reduce:transition-none'
@@ -150,7 +168,13 @@ export default function Navigation() {
         <div className="flex h-full w-44 flex-col justify-between space-y-1 overflow-y-auto bg-linear-to-t from-purple-300 to-purple-50 pt-4 pr-6 pb-3 pl-4 shadow-xl">
           <div>
             <div className="pb-2 font-caveat text-4xl text-purple-950">
-              <Link href="/" onClick={() => setOpen(false)}>
+              <Link
+                href="/"
+                onClick={() => {
+                  setOpen(false)
+                  setClosing(true)
+                }}
+              >
                 Something
               </Link>
             </div>
@@ -166,7 +190,10 @@ export default function Navigation() {
                     'block rounded-md px-3 py-2 font-antic text-base font-medium'
                   )}
                   aria-current={pathname === item.href ? 'page' : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    setOpen(false)
+                    setClosing(true)
+                  }}
                 >
                   {item.name}
                 </Link>
@@ -201,8 +228,14 @@ export default function Navigation() {
         <button
           ref={open ? buttonRef : undefined}
           type="button"
-          onClick={() => setOpen(false)}
-          className="mt-4 ml-2 inline-flex h-fit items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900"
+          onClick={() => {
+            setOpen(false)
+            setClosing(true)
+          }}
+          className={classNames(
+            (open || closing) ? null : 'invisible',
+            'mt-4 ml-2 inline-flex h-fit items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900'
+          )}
           aria-expanded={open}
           aria-controls={menuId}
           tabIndex={open ? 0 : -1}

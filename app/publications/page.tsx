@@ -27,7 +27,7 @@ export default function Publications() {
         <div className="flex h-svh w-full items-center">
           <div className="relative w-full self-end">
             <BookFade>
-              <div className="relative h-[50svh] lg:h-svh">
+              <div className="relative mb-44 h-[42svh] md:mb-0 md:h-[50svh] lg:h-svh">
                 <Image
                   src="/book.webp"
                   alt=""
