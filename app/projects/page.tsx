@@ -1,6 +1,18 @@
+import type { Metadata } from 'next'
 import MadeUpSalon from './madeupsalon'
 import ImaginaryJam from './imaginaryjam'
 import Footer from '@/components/Footer'
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description:
+    'Selected web projects, including Made-Up Salon and Imaginary Jam, with repository and live demo links.',
+  openGraph: {
+    title: 'Projects · Kayla Brown',
+    description:
+      'Selected web projects, including Made-Up Salon and Imaginary Jam, with repository and live demo links.',
+  },
+}
 
 export default function Projects() {
   return (
@@ -11,7 +23,7 @@ export default function Projects() {
           aria-hidden="true"
         >
           <div
-            className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+            className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-288.75"
             style={{
               clipPath:
                 'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
@@ -24,7 +36,7 @@ export default function Projects() {
               <h1 className="font-dancing text-4xl tracking-tight text-gray-900 sm:text-6xl">
                 Portfolio Showcase
               </h1>
-              <p className="font-cabin mt-6 text-lg leading-8 text-gray-600">
+              <p className="mt-6 font-cabin text-lg leading-8 text-gray-700">
                 Welcome to my portfolio showcase, where I present my ongoing
                 work in the world of web development. Each project is a living
                 document, continually evolving as I refine and enhance my
@@ -36,21 +48,18 @@ export default function Projects() {
                 <a
                   href="https://github.com/picklebrownie/my-portfolio"
                   target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-white px-4 py-2.5 font-cabin text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-gray-300 transition duration-300 ease-in-out ring-inset hover:scale-105 hover:bg-gray-50"
                 >
-                  <button
-                    type="button"
-                    className="font-cabin rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 transition  duration-300 ease-in-out hover:scale-110 hover:bg-gray-50 "
-                  >
-                    Repository
-                  </button>
+                  Repository
                 </a>
-                <a href="https://github.com/picklebrownie" target="_blank">
-                  <button
-                    type="button"
-                    className="font-dancing rounded-full bg-linear-to-tr from-purple-600 to-pink-300 px-6 py-6 text-xl font-semibold text-white shadow-xs transition duration-300 ease-in-out hover:scale-110 hover:bg-pink-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300 "
-                  >
-                    My GitHub
-                  </button>
+                <a
+                  href="https://github.com/picklebrownie"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-linear-to-tr from-purple-800 to-pink-700 px-6 py-3 font-dancing text-xl font-semibold text-white shadow-xs transition duration-300 ease-in-out hover:scale-105"
+                >
+                  My GitHub
                 </a>
               </div>
             </div>
@@ -61,41 +70,11 @@ export default function Projects() {
         <div className="overflow-hidden py-24 sm:py-32">
           <MadeUpSalon />
         </div>
-        <div
-          className="pointer-events-none absolute top-1/2 -z-10 -translate-y-1/2 transform-gpu overflow-y-hidden blur-3xl lg:bottom-[-12rem] lg:top-auto lg:translate-y-0 lg:transform-gpu"
-          aria-hidden="true"
-        >
-          <div
-            className="aspect-[1155/678] w-[72.1875rem] bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-25"
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-          />
-        </div>
       </div>
       <div className="relative isolate z-0 py-24 sm:py-32">
         <ImaginaryJam />
-        <div
-          className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]"
-          aria-hidden="true"
-        >
-          <div
-            className="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-          />
-        </div>
-        <div className="absolute bottom-0 z-20 -mb-48 w-screen">
-          <Footer
-            textColor="neutral-800"
-            iconColor="neutral-800"
-            iconHoverColor="neutral-950"
-          />
-        </div>
       </div>
+      <Footer tone="projects" />
     </>
   )
 }

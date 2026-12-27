@@ -8,6 +8,7 @@ const SVGComponent = (
     viewBox="0 0 224.87999 262.499992"
     preserveAspectRatio="xMidYMid meet"
     version="1.0"
+    aria-hidden="true"
     {...props}
   >
     <defs>

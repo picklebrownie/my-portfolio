@@ -1,5 +1,4 @@
-'use client'
-
+import type { Metadata } from 'next'
 import M from './icons/M'
 import A from './icons/A'
 import R from './icons/R'
@@ -14,14 +13,27 @@ import G from './icons/G'
 import CardFlip from './components/CardFlip'
 import Footer from '@/components/Footer'
 
+export const metadata: Metadata = {
+  title: 'Education',
+  description:
+    'Maryville College double major in Computer Science and Mathematics, campus involvement, and study abroad.',
+  openGraph: {
+    title: 'Education · Kayla Brown',
+    description:
+      'Maryville College double major in Computer Science and Mathematics, campus involvement, and study abroad.',
+  },
+}
+
 export default function Education() {
   return (
     <>
-      <div className="fixed top-0 z-0 h-screen w-screen flex-col justify-center bg-anderson-tower-mobile bg-cover bg-center bg-no-repeat md:bg-anderson-tower"></div>
-      <div className="fixed top-0 z-0 h-screen w-screen flex-col justify-center bg-white/75 bg-cover bg-center bg-no-repeat"></div>
-      <div className="flex h-full w-full flex-col justify-center pt-16 lg:mt-0 lg:h-screen">
-        <div className="flex flex-col items-center justify-center px-16 sm:flex-row">
+      <div className="fixed inset-0 z-0 bg-anderson-tower-mobile bg-cover bg-center bg-no-repeat md:bg-anderson-tower" />
+      <div className="fixed inset-0 z-0 bg-white/80" />
+      <div className="relative z-10 flex min-h-screen w-full flex-col justify-center px-4 pt-20 pb-8">
+        <h1 className="sr-only">Maryville College education</h1>
+        <div className="flex flex-wrap items-center justify-center gap-2 px-2 md:flex-nowrap md:gap-1 lg:gap-2">
           <CardFlip
+            label="M"
             CardFront={<M />}
             CardBack={
               <>
@@ -33,6 +45,7 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="A"
             CardFront={<A />}
             CardBack={
               <>
@@ -42,17 +55,19 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="R"
             CardFront={<R />}
             CardBack={
               <>
                 <span className="font-caveat">studied</span>
                 <span className="font-antic">software</span>
                 <span className="font-antic">development</span>
-                <span className="font-antic">lifecyles</span>
+                <span className="font-antic">lifecycles</span>
               </>
             }
           />
           <CardFlip
+            label="Y"
             CardFront={<Y />}
             CardBack={
               <>
@@ -63,6 +78,7 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="V"
             CardFront={<V />}
             CardBack={
               <>
@@ -74,18 +90,20 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="I"
             CardFront={<I />}
             CardBack={
               <>
                 <span className="font-caveat">set a</span>
                 <span className="font-antic">strong foundation</span>
-                <span className="font-caveat">for career in</span>
+                <span className="font-caveat">for a career in</span>
                 <span className="font-antic">software</span>
                 <span className="font-antic">development</span>
               </>
             }
           />
           <CardFlip
+            label="L, programming team"
             CardFront={<L />}
             CardBack={
               <>
@@ -97,6 +115,7 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="L, soft skills"
             CardFront={<L />}
             CardBack={
               <>
@@ -109,6 +128,7 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="E, languages"
             CardFront={<E />}
             CardBack={
               <>
@@ -121,8 +141,9 @@ export default function Education() {
           />
         </div>
 
-        <div className="flex flex-col items-center justify-center px-16 pb-8 sm:flex-row md:pb-48">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 px-2 md:flex-nowrap md:gap-1 lg:gap-2">
           <CardFlip
+            label="C"
             CardFront={<C />}
             CardBack={
               <>
@@ -132,24 +153,24 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="O"
             CardFront={<O />}
             CardBack={
               <>
                 <span className="font-caveat">studied</span>
-                <span className="pb-2 font-antic text-base">
+                <span className="font-antic text-sm">
                   mathematical modeling
                 </span>
-                <span className="pb-2 font-antic text-base">
-                  advanced calculus
-                </span>
-                <span className="pb-2 font-antic text-base">statistics</span>
-                <span className="font-antic text-base">
+                <span className="font-antic text-sm">advanced calculus</span>
+                <span className="font-antic text-sm">statistics</span>
+                <span className="font-antic text-sm">
                   mathematical proofing
                 </span>
               </>
             }
           />
           <CardFlip
+            label="L, housing"
             CardFront={<L />}
             CardBack={
               <>
@@ -161,37 +182,32 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="L, algorithms"
             CardFront={<L />}
             CardBack={
               <>
                 <span className="font-caveat">studied</span>
-                <span className="font-antic text-base">algorithm design</span>
-                <span className="pb-2 font-antic text-base">and analysis</span>
-                <span className="pb-2 font-antic text-base">
+                <span className="font-antic text-sm">algorithm design</span>
+                <span className="font-antic text-sm">and analysis</span>
+                <span className="font-antic text-sm">
                   computer architecture
                 </span>
-                <span className="font-antic text-base">user interfaces</span>
+                <span className="font-antic text-sm">user interfaces</span>
               </>
             }
           />
           <CardFlip
+            label="E, study abroad"
             CardFront={<E />}
             CardBack={
               <>
-                {/* <div className="h-full px-8">
-                  <Image
-                    alt="AUI Logo."
-                    style={{ objectFit: 'contain' }}
-                    fill
-                    src="/AUI-Logo.png"
-                  />
-                </div> */}
                 <span className="font-caveat">study abroad</span>
                 <span className="font-antic">Morocco</span>
               </>
             }
           />
           <CardFlip
+            label="G"
             CardFront={<G />}
             CardBack={
               <>
@@ -203,6 +219,7 @@ export default function Education() {
             }
           />
           <CardFlip
+            label="E, databases"
             CardFront={<E />}
             CardBack={
               <>
@@ -216,12 +233,8 @@ export default function Education() {
           />
         </div>
       </div>
-      <div className="absolute w-full md:fixed md:bottom-0">
-        <Footer
-          textColor="red-900"
-          iconColor="red-900"
-          iconHoverColor="orange-600"
-        />
+      <div className="relative z-10">
+        <Footer tone="education" />
       </div>
     </>
   )

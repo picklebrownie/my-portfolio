@@ -1,48 +1,57 @@
-import { useState, type ReactNode } from 'react'
-import { motion } from 'framer-motion'
+'use client'
+
+import { useId, useState, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 
 const CardFlip = ({
+  label,
   CardFront,
   CardBack,
 }: {
+  label: string
   CardFront: ReactNode
   CardBack: ReactNode
 }) => {
   const [isFlipped, setIsFlipped] = useState(false)
-  const [, setIsAnimating] = useState(false)
-
-  function handleFlip() {
-    // if (!isAnimating) {
-    setIsFlipped(!isFlipped)
-    setIsAnimating(true)
-    // }
-  }
+  const reduceMotion = useReducedMotion()
+  const detailsId = useId()
 
   return (
-    <div
-      className="flip-card h-[210px] w-[195px] cursor-pointer rounded-md"
-      // onClick={handleFlip}
-      onMouseEnter={handleFlip}
-      onMouseLeave={handleFlip}
+    <button
+      type="button"
+      className="flip-card relative h-[150px] w-28 rounded-md sm:h-45 sm:w-32 lg:h-[210px] lg:w-40 [&_svg]:size-full"
+      aria-pressed={isFlipped}
+      aria-controls={detailsId}
+      onClick={() => setIsFlipped((value) => !value)}
     >
+      <span className="sr-only">
+        {isFlipped ? `Hide details for ${label}` : `Show details for ${label}`}
+      </span>
       <motion.div
-        className="flip-card-inner h-full w-full"
+        className="flip-card-inner size-full"
         initial={false}
-        animate={{ rotateY: isFlipped ? 180 : 360 }}
-        transition={{ duration: 0.2 }}
-        onAnimationComplete={() => setIsAnimating(false)}
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.35 }}
       >
-        <div className="flip-card-front h-full w-full">{CardFront}</div>
-
-        <div className="flip-card-back h-full w-full rounded-2xl border-[1px] bg-white bg-cover p-1">
-          <div className="h-full w-full rounded-xl bg-black bg-linear-to-tr from-red-950 to-orange-600 p-1">
-            <div className="flex h-full w-full flex-col items-center justify-center rounded-md bg-white text-center text-lg">
+        <div
+          className="flip-card-front size-full overflow-hidden"
+          aria-hidden={isFlipped}
+        >
+          {CardFront}
+        </div>
+        <div
+          id={detailsId}
+          className="flip-card-back size-full rounded-2xl border bg-white bg-cover p-1"
+          aria-hidden={!isFlipped}
+        >
+          <div className="size-full rounded-xl bg-linear-to-tr from-red-950 to-orange-600 p-1">
+            <div className="flex size-full flex-col items-center justify-center overflow-hidden rounded-md bg-white p-2 text-center text-xs text-slate-900 sm:text-sm lg:text-base">
               {CardBack}
             </div>
           </div>
         </div>
       </motion.div>
-    </div>
+    </button>
   )
 }
 
