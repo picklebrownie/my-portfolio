@@ -1,7 +1,9 @@
 import Bootstrap from '@/components/icons/Bootstrap'
 import Cake from '@/components/icons/Cake'
+import Claude from '@/components/icons/Claude'
 import Docker from '@/components/icons/Docker'
 import Git from '@/components/icons/Git'
+import Grok from '@/components/icons/Grok'
 import Javascript from '@/components/icons/Javascript'
 import Laravel from '@/components/icons/Laravel'
 import Mysql from '@/components/icons/Mysql'
@@ -23,9 +25,11 @@ const icons = [
   { name: 'Bootstrap', Icon: Bootstrap },
   { name: 'Laravel', Icon: Laravel },
   { name: 'Tailwind CSS', Icon: Tailwind },
+  { name: 'Claude', Icon: Claude },
   { name: 'Vercel', Icon: Vercel },
   { name: 'Next.js', Icon: Next },
   { name: 'React', Icon: ReactIcon },
+  { name: 'Grok', Icon: Grok },
 ]
 
 function IconRow({ hidden }: { hidden?: boolean }) {
@@ -49,8 +53,8 @@ export default function TechMarquee() {
     <section className="relative h-fit w-full lg:absolute lg:bottom-6 xl:bottom-8">
       <p className="sr-only">
         Technologies I work with include VS Code, Git, JavaScript, PHP, CakePHP,
-        Docker, MySQL, Bootstrap, Laravel, Tailwind CSS, Vercel, Next.js, and
-        React.
+        Docker, MySQL, Bootstrap, Laravel, Tailwind CSS, Claude, Vercel,
+        Next.js, React, and Grok.
       </p>
       <div className="absolute inset-0 flex bg-gradient-radial from-white via-transparent to-transparent" />
       <div className="relative flex overflow-x-hidden">
