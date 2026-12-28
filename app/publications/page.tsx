@@ -22,7 +22,7 @@ export default function Publications() {
   return (
     <>
       <ScrollLock />
-      <div className="fixed top-0 left-0 z-0 h-svh w-full overflow-hidden bg-linear-to-b from-teal-600/50 to-teal-600">
+      <div className="fixed inset-x-0 top-0 z-0 h-lvh w-full overflow-hidden bg-linear-to-b from-teal-600/50 to-teal-600">
         <div className="hidden h-[70svh] lg:flex" />
         <div className="flex h-svh w-full items-center">
           <div className="relative w-full self-end">
