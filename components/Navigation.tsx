@@ -27,6 +27,11 @@ export default function Navigation() {
   const [open, setOpen] = useState(false)
   const [closing, setClosing] = useState(false)
   const [scrollDir, setScrollDir] = useState(ScrollDirection.up)
+  const publicationsMenu = pathname === '/publications'
+  const menuVisible = !open && !closing
+  const menuButtonTone = publicationsMenu
+    ? 'text-purple-950 hover:text-teal-950'
+    : 'text-gray-500 hover:text-gray-900'
   const menuId = useId()
   const buttonRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
@@ -128,29 +133,34 @@ export default function Navigation() {
           }}
         />
       ) : null}
-      {open || closing ? null : (
-        <div
+      <div
+        className={classNames(
+          scrollDir === 'up' ? 'top-4 left-4' : '-top-16 left-4',
+          menuVisible ? null : 'pointer-events-none',
+          'fixed z-30 transition-[top] duration-700 ease-in-out motion-reduce:transition-none'
+        )}
+        aria-hidden={!menuVisible}
+      >
+        <button
+          ref={open ? undefined : buttonRef}
+          type="button"
+          onClick={() => {
+            setClosing(false)
+            setOpen(true)
+          }}
           className={classNames(
-            scrollDir === 'up' ? 'top-4 left-4' : '-top-16 left-4',
-            'fixed z-30 transition-all duration-700 ease-in-out motion-reduce:transition-none'
+            menuButtonTone,
+            menuVisible ? 'opacity-100' : 'opacity-0',
+            'relative inline-flex items-center justify-center rounded-none border-0 bg-transparent p-2 shadow-none ring-0 transition-[color,opacity] duration-300 ease-in-out motion-reduce:transition-none'
           )}
+          aria-expanded={false}
+          aria-controls={menuId}
+          tabIndex={menuVisible ? 0 : -1}
         >
-          <button
-            ref={buttonRef}
-            type="button"
-            onClick={() => {
-              setClosing(false)
-              setOpen(true)
-            }}
-            className="relative inline-flex items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900"
-            aria-expanded={false}
-            aria-controls={menuId}
-          >
-            <span className="sr-only">Open main menu</span>
-            <Bars3Icon className="block size-7" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+          <span className="sr-only">Open main menu</span>
+          <Bars3Icon className="block size-7" aria-hidden="true" />
+        </button>
+      </div>
       <div
         ref={drawerRef}
         id={menuId}
@@ -233,8 +243,9 @@ export default function Navigation() {
             setClosing(true)
           }}
           className={classNames(
+            menuButtonTone,
             (open || closing) ? null : 'invisible',
-            'mt-4 ml-2 inline-flex h-fit items-center justify-center rounded-none border-0 bg-transparent p-2 text-gray-500 shadow-none ring-0 transition duration-300 ease-in-out hover:text-gray-900'
+            'mt-4 ml-2 inline-flex h-fit items-center justify-center rounded-none border-0 bg-transparent p-2 shadow-none ring-0 transition duration-300 ease-in-out'
           )}
           aria-expanded={open}
           aria-controls={menuId}
