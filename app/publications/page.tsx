@@ -46,10 +46,8 @@ export default function Publications() {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 z-10 h-12 w-[min(72vw,420px)] overflow-hidden lg:hidden"
-        >
-          <div className="absolute top-0 right-0 size-[420px] bg-[radial-gradient(circle_420px_at_100%_0%,rgb(132_196_196/0.72)_0%,rgb(132_196_196/0)_420px)]" />
-        </div>
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-60 bg-[radial-gradient(circle_220px_at_100%_0%,rgb(132_196_196/0.18)_0%,rgb(132_196_196/0)_220px)] lg:hidden"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 z-10 hidden size-[520px] bg-[radial-gradient(circle_520px_at_100%_0%,rgb(132_196_196/0.72)_0%,rgb(132_196_196/0)_520px)] lg:block"
@@ -62,7 +60,7 @@ export default function Publications() {
               <span className="bg-teal-600">Publications</span>
             </h1>
             <div className="flex flex-col gap-12 pb-12 md:max-w-3xl md:pb-96 lg:max-w-5xl lg:flex-row lg:pb-0">
-              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50/20 p-8 shadow-lg backdrop-blur-sm md:mt-16 md:pr-16 md:pl-12 lg:px-8">
+              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50/90 p-8 shadow-lg md:mt-16 md:pr-16 md:pl-12 lg:px-8">
                 <Infinity width={72} height={72} aria-hidden="true" />
                 <div className="flex flex-col items-center justify-between gap-8">
                   <h2 className="font-caveat text-2xl font-semibold lg:w-fit lg:text-center">
@@ -76,17 +74,12 @@ export default function Publications() {
                     natural divisor of every natural number. I wrote this
                     publication while studying the Theory of Computation.
                   </p>
-                  <CtaLink
-                    href="/E_Z_Sequence.pdf"
-                    variant="teal"
-                    external
-                    className="button-publications"
-                  >
+                  <CtaLink href="/E_Z_Sequence.pdf" variant="teal" external>
                     read the paper
                   </CtaLink>
                 </div>
               </article>
-              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50/20 p-8 backdrop-blur-sm md:mb-16 md:pr-16 md:pl-12 lg:px-8">
+              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50/90 p-8 md:mb-16 md:pr-16 md:pl-12 lg:px-8">
                 <Calculator width={72} height={72} aria-hidden="true" />
                 <div className="flex flex-col items-center justify-between gap-8">
                   <h2 className="text-center font-caveat text-2xl font-semibold lg:w-fit">
@@ -106,7 +99,6 @@ export default function Publications() {
                     href="/Turing_Machine_to_Compute_Binary_Carry_Sequence.pdf"
                     variant="teal"
                     external
-                    className="button-publications"
                   >
                     read the paper
                   </CtaLink>

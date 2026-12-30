@@ -30,7 +30,7 @@ export default function Navigation() {
   const publicationsMenu = pathname === '/publications'
   const menuVisible = !open && !closing
   const menuButtonTone = publicationsMenu
-    ? 'text-purple-950 hover:text-teal-950'
+    ? 'text-white hover:text-purple-50'
     : 'text-gray-500 hover:text-gray-900'
   const menuId = useId()
   const buttonRef = useRef<HTMLButtonElement>(null)
