@@ -3,7 +3,7 @@ const SVGComponent = (
   props: React.JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>
 ) => (
   <svg
-    fill="#7732FF"
+    fill="#a77ff5"
     width="800px"
     height="800px"
     viewBox="0 0 256 256"
