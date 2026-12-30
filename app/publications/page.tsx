@@ -35,7 +35,7 @@ export default function Publications() {
                   sizes="100vw"
                   preload
                   fetchPriority="high"
-                  className="object-contain object-bottom pb-4 opacity-75"
+                  className="object-contain object-bottom pb-4 opacity-75 lg:object-fill"
                 />
               </div>
             </BookFade>
