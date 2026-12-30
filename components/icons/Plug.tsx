@@ -8,7 +8,7 @@ const SVGComponent = (
     viewBox="0 0 1024 1024"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
-    fill="#7732FF"
+    fill="#2997ff"
   >
     <path
       opacity={0.2}

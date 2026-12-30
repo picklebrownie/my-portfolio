@@ -29,6 +29,9 @@ export default function Education() {
     <>
       <div className="fixed inset-x-0 top-0 z-0 h-lvh w-full bg-anderson-tower-mobile bg-cover bg-center bg-no-repeat md:bg-anderson-tower" />
       <div className="fixed inset-x-0 top-0 z-0 h-lvh w-full bg-white/75" />
+      <p className="pointer-events-none fixed top-4 right-4 z-10 max-w-[min(16rem,calc(100vw-5.5rem))] text-right font-antic text-xs text-[#5b0f1b] italic sm:text-sm">
+        Tap or click a letter to learn more
+      </p>
       <div className="relative z-10 flex min-h-svh w-full flex-col justify-center pt-16 lg:mt-0 lg:h-svh">
         <h1 className="sr-only">Maryville College education</h1>
         <div className="flex flex-col items-center justify-center px-16 sm:flex-row sm:flex-nowrap">

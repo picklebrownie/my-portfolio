@@ -164,22 +164,22 @@
   }
 
   .button-pink {
-    background: linear-gradient(180deg, #ffe5f0 0%, #fabdd5 100%);
+    background: linear-gradient(180deg, #ffe5f0 0%, #f3619b 40%, #f3619b 100%);
     color: #fff;
   }
 
   .button-purple {
-    background: linear-gradient(180deg, #eee5ff 0%, hsl(260, 86%, 79%) 100%);
+    background: linear-gradient(180deg, #eee5ff 0%, #a77ff5 40%, #a77ff5 100%);
     color: #fff;
   }
 
   .button-blue {
-    background: linear-gradient(180deg, #e5f3ff 0%, hsl(209, 100%, 79%) 100%);
+    background: linear-gradient(180deg, #e5f3ff 0%, #2997ff 40%, #2997ff 100%);
     color: #fff;
   }
 
   .button-teal {
-    background: linear-gradient(180deg, #e5f3ff 0%, hsl(175, 84%, 32%) 100%);
+    background: linear-gradient(180deg, #e5f3ff 0%, #0ea699 40%, #0ea699 100%);
     color: #fff;
   }
 

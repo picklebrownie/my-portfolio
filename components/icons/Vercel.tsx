@@ -18,7 +18,7 @@ const SVGComponent = (
     >
       <path
         fillRule="evenodd"
-        stroke="#00618A"
+        stroke="#2997ff"
         clipRule="evenodd"
         d="M12 2L2 19.7778H22L12 2Z"
         strokeWidth="1.5"
