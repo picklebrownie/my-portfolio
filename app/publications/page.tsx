@@ -22,18 +22,20 @@ export default function Publications() {
   return (
     <>
       <ScrollLock />
-      <div className="fixed inset-x-0 top-0 z-0 h-lvh w-full overflow-hidden bg-linear-to-b from-teal-600/50 to-teal-600">
+      <div className="fixed inset-x-0 top-0 z-0 h-lvh w-full overflow-hidden bg-teal-600">
         <div className="hidden h-[70svh] lg:flex" />
         <div className="flex h-svh w-full items-center">
           <div className="relative w-full self-end">
             <BookFade>
-              <div className="relative mb-44 h-[42svh] md:mb-0 md:h-[50svh] lg:h-svh">
+              <div className="relative mb-44 h-[42svh] overflow-hidden md:mb-0 md:h-[50svh] lg:h-svh">
                 <Image
                   src="/book.webp"
                   alt=""
                   fill
                   sizes="100vw"
-                  className="pb-4 opacity-75"
+                  preload
+                  fetchPriority="high"
+                  className="object-contain object-bottom pb-4 opacity-75 lg:object-fill"
                 />
               </div>
             </BookFade>
@@ -42,15 +44,23 @@ export default function Publications() {
             </div>
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-60 bg-[radial-gradient(circle_220px_at_100%_0%,rgb(132_196_196/0.18)_0%,rgb(132_196_196/0)_220px)] lg:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 z-10 hidden size-[520px] bg-[radial-gradient(circle_520px_at_100%_0%,rgb(132_196_196/0.72)_0%,rgb(132_196_196/0)_520px)] lg:block"
+        />
       </div>
       <BookFade>
         <div className="relative z-10 flex h-svh w-full overflow-y-auto overscroll-y-contain p-12 md:justify-center lg:items-center">
           <div>
             <h1 className="relative pb-16 text-center font-caveat text-6xl text-neutral-100 lg:-mt-16 lg:-ml-8 lg:pb-0 lg:text-start lg:text-8xl">
-              Publications
+              <span className="bg-teal-600">Publications</span>
             </h1>
             <div className="flex flex-col gap-12 pb-12 md:max-w-3xl md:pb-96 lg:max-w-5xl lg:flex-row lg:pb-0">
-              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 shadow-lg md:mt-16 md:pr-16 md:pl-12 lg:px-8">
+              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50/90 p-8 shadow-lg md:mt-16 md:pr-16 md:pl-12 lg:px-8">
                 <Infinity width={72} height={72} aria-hidden="true" />
                 <div className="flex flex-col items-center justify-between gap-8">
                   <h2 className="font-caveat text-2xl font-semibold lg:w-fit lg:text-center">
@@ -65,11 +75,11 @@ export default function Publications() {
                     publication while studying the Theory of Computation.
                   </p>
                   <CtaLink href="/E_Z_Sequence.pdf" variant="teal" external>
-                    read more
+                    read the paper
                   </CtaLink>
                 </div>
               </article>
-              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50 p-8 md:mb-16 md:pr-16 md:pl-12 lg:px-8">
+              <article className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-slate-50/90 p-8 md:mb-16 md:pr-16 md:pl-12 lg:px-8">
                 <Calculator width={72} height={72} aria-hidden="true" />
                 <div className="flex flex-col items-center justify-between gap-8">
                   <h2 className="text-center font-caveat text-2xl font-semibold lg:w-fit">
@@ -90,7 +100,7 @@ export default function Publications() {
                     variant="teal"
                     external
                   >
-                    read more
+                    read the paper
                   </CtaLink>
                 </div>
               </article>
